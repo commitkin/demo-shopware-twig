@@ -1,0 +1,122 @@
+Commitkin App 2043789 / Commitkin / downstream compatibility
+https://github.com/commitkin/demo-twig/pull/1/checks?check_run_id=151613704742
+https://app.commitkin.com/runs/01a2745c-314d-7ccd-afc8-bfcce26d9d48
+Base 90f368c5b24676837dbeac16d8a753451a6aa8d7 = Twig ecf0ebf78bd0420ea40705d564b0c06890a72984
+Head 0cbcd014b3e2f2df83ac89c450e63456b2db56a3 = Twig 379df772523da875025a3c5783751e01a039e496
+Proposed merge 0674976b6cc0823ab471a0255db8dbe7423ed906
+Consumer commitkin/demo-shopware-twig 23657de6ef5cb843f013bc817ed745cf973c2702 = focused Shopware 0f745771549884a4213db1182c77295e4c39fa33
+Original test SHA-256 293b210e3ca475fb5746378ab4bea82674f98d41c225943a32153a2c9e9b0b96
+Reconstructed lock, 35 other packages fixed. The PHPUnit bootstrap fixes the template UUID and logs source hashes.
+Linux x86-64 / PHP 8.5.13 / Composer 2.11.3 / PHPUnit 11.5.58
+vendor/bin/phpunit --filter testRenderIncludeReferencingFromInheritedTemplate$ tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php
+Consumer run 49278214653 / Commitkin 01a2745c-719f-7da3-8514-49f2810b7c08
+Extracts from the Run downstream tests step. Job prefixes, timestamps and install chatter omitted.
+
+Target branch
+COMMITKIN_PACKAGE {"artifact":"95cf1c9e983796086aeea9a3d48fd3a8b2390d3604bf7ea7f31aae9c21358cac","installed":"95cf1c9e983796086aeea9a3d48fd3a8b2390d3604bf7ea7f31aae9c21358cac","selected_version":"v3.27.1","dependencies":"f71f0ff7d4452d860be6dd0c81d2d60dcd9c0aeb9393daf6abbdcbbd1d6e1a3a"}
+COMMITKIN_TEST_START
+| PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+| Configuration: /work/phpunit.xml.dist
+|
+| .                                                                   1 / 1 (100%)
+|
+| Time: 00:00.030, Memory: 10.00 MB
+|
+| OK (1 test, 5 assertions)
+| Loaded /work/vendor/twig/twig/src/Environment.php sha256=dfc76dc019886ee9b1036726aa1fdbda3fe1e0ed7813d2befce3f62958cda1f9
+| Loaded /work/vendor/twig/twig/src/Extension/CoreExtension.php sha256=370f2d7c2daf08d6a16d7a98665c32abd9b78a8682107d435c205228e7ba21d6
+| Loaded /work/src/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtension.php sha256=c9734cd2787fb1a9df099024b5ebbc53ab241fb2d630bac79bb7dc8d2c892813
+| Twig runtime=3.27.2-DEV Composer=v3.27.1 reference=95cf1c9e983796086aeea9a3d48fd3a8b2390d36
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+
+Proposed merge
+COMMITKIN_PACKAGE {"artifact":"33b9ad4af12078e68849f22a6ffda5e4047ec60a5ebd865d938447c9e9c0b5fd","installed":"33b9ad4af12078e68849f22a6ffda5e4047ec60a5ebd865d938447c9e9c0b5fd","selected_version":"v3.27.1","dependencies":"f71f0ff7d4452d860be6dd0c81d2d60dcd9c0aeb9393daf6abbdcbbd1d6e1a3a"}
+COMMITKIN_TEST_START
+| PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+| Configuration: /work/phpunit.xml.dist
+|
+| E                                                                   1 / 1 (100%)
+|
+| Time: 00:00.031, Memory: 12.00 MB
+|
+| There was 1 error:
+|
+| 1) Shopware\Tests\Unit\Core\Framework\Adapter\Twig\Extension\TwigFeaturesWithInheritanceExtensionTest::testRenderIncludeReferencingFromInheritedTemplate
+| Twig\Error\RuntimeError: An exception has been thrown during the rendering of a template ("Shopware\Core\Framework\Adapter\Twig\Extension\TwigFeaturesWithInheritanceExtension::include(): Return value must be of type string, Twig\Markup returned") in "019e91f3d00070008000000000004825.html.twig" at line 1.
+|
+| /work/vendor/twig/twig/src/Template.php:425
+| /work/vendor/twig/twig/src/Template.php:366
+| /work/vendor/twig/twig/src/Template.php:381
+| /work/vendor/twig/twig/src/TemplateWrapper.php:51
+| /work/vendor/twig/twig/src/Environment.php:333
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:90
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:42
+|
+| Caused by
+| TypeError: Shopware\Core\Framework\Adapter\Twig\Extension\TwigFeaturesWithInheritanceExtension::include(): Return value must be of type string, Twig\Markup returned
+|
+| /work/src/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtension.php:118
+| /work/vendor/twig/twig/src/Template.php:411
+| /work/vendor/twig/twig/src/Template.php:366
+| /work/vendor/twig/twig/src/Template.php:381
+| /work/vendor/twig/twig/src/TemplateWrapper.php:51
+| /work/vendor/twig/twig/src/Environment.php:333
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:90
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:42
+|
+| ERRORS!
+| Tests: 1, Assertions: 3, Errors: 1.
+| Loaded /work/vendor/twig/twig/src/Environment.php sha256=dfc76dc019886ee9b1036726aa1fdbda3fe1e0ed7813d2befce3f62958cda1f9
+| Loaded /work/vendor/twig/twig/src/Extension/CoreExtension.php sha256=77fa58ac7e4eb27dbf5520b302930a0917b5ad4e6579ae75a8a754d7aa595d70
+| Loaded /work/src/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtension.php sha256=c9734cd2787fb1a9df099024b5ebbc53ab241fb2d630bac79bb7dc8d2c892813
+| Twig runtime=3.27.2-DEV Composer=v3.27.1 reference=33b9ad4af12078e68849f22a6ffda5e4047ec60a
+COMMITKIN_RESULTS {"passed":0,"failures":["Shopware\\Tests\\Unit\\Core\\Framework\\Adapter\\Twig\\Extension\\TwigFeaturesWithInheritanceExtensionTest::testRenderIncludeReferencingFromInheritedTemplate Shopware\\Tests\\Unit\\Core\\Framework\\Adapter\\Twig\\Extension\\TwigFeaturesWithInheritanceExtensionTest::testRenderIncludeReferencingFromInheritedTemplate\nTwig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Shopware\\Core\\Framework\\Adapter\\Twig\\Extension\\TwigFeaturesWithInheritanceExtension::include(): Return value must be of type string, Twig\\Markup returned\") in \"019e91f3d00070008000000000004825.html.twig\" at line 1.\n\n\/work\/vendor\/twig\/twig\/src\/Template.php:425\n\/work\/vendor\/twig\/twig\/src\/Template.php:366\n\/work\/vendor\/twig\/twig\/src\/Template.php:381\n\/work\/vendor\/twig\/twig\/src\/TemplateWrapper.php:51\n\/work\/vendor\/twig\/twig\/src\/Environment.php:333\n\/work\/tests\/unit\/Core\/Framework\/Adapter\/Twig\/Extension\/TwigFeaturesWithInheritanceExtensionTest.php:90\n\/work\/tests\/unit\/Core\/Framework\/Adapter\/Twig\/Extension\/TwigFeaturesWithInheritanceExtensionTest.php:42"]}
+
+Fresh retry
+COMMITKIN_PACKAGE {"artifact":"33b9ad4af12078e68849f22a6ffda5e4047ec60a5ebd865d938447c9e9c0b5fd","installed":"33b9ad4af12078e68849f22a6ffda5e4047ec60a5ebd865d938447c9e9c0b5fd","selected_version":"v3.27.1","dependencies":"f71f0ff7d4452d860be6dd0c81d2d60dcd9c0aeb9393daf6abbdcbbd1d6e1a3a"}
+COMMITKIN_TEST_START
+| PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+| Configuration: /work/phpunit.xml.dist
+|
+| E                                                                   1 / 1 (100%)
+|
+| Time: 00:00.032, Memory: 12.00 MB
+|
+| There was 1 error:
+|
+| 1) Shopware\Tests\Unit\Core\Framework\Adapter\Twig\Extension\TwigFeaturesWithInheritanceExtensionTest::testRenderIncludeReferencingFromInheritedTemplate
+| Twig\Error\RuntimeError: An exception has been thrown during the rendering of a template ("Shopware\Core\Framework\Adapter\Twig\Extension\TwigFeaturesWithInheritanceExtension::include(): Return value must be of type string, Twig\Markup returned") in "019e91f3d00070008000000000004825.html.twig" at line 1.
+|
+| /work/vendor/twig/twig/src/Template.php:425
+| /work/vendor/twig/twig/src/Template.php:366
+| /work/vendor/twig/twig/src/Template.php:381
+| /work/vendor/twig/twig/src/TemplateWrapper.php:51
+| /work/vendor/twig/twig/src/Environment.php:333
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:90
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:42
+|
+| Caused by
+| TypeError: Shopware\Core\Framework\Adapter\Twig\Extension\TwigFeaturesWithInheritanceExtension::include(): Return value must be of type string, Twig\Markup returned
+|
+| /work/src/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtension.php:118
+| /work/vendor/twig/twig/src/Template.php:411
+| /work/vendor/twig/twig/src/Template.php:366
+| /work/vendor/twig/twig/src/Template.php:381
+| /work/vendor/twig/twig/src/TemplateWrapper.php:51
+| /work/vendor/twig/twig/src/Environment.php:333
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:90
+| /work/tests/unit/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtensionTest.php:42
+|
+| ERRORS!
+| Tests: 1, Assertions: 3, Errors: 1.
+| Loaded /work/vendor/twig/twig/src/Environment.php sha256=dfc76dc019886ee9b1036726aa1fdbda3fe1e0ed7813d2befce3f62958cda1f9
+| Loaded /work/vendor/twig/twig/src/Extension/CoreExtension.php sha256=77fa58ac7e4eb27dbf5520b302930a0917b5ad4e6579ae75a8a754d7aa595d70
+| Loaded /work/src/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtension.php sha256=c9734cd2787fb1a9df099024b5ebbc53ab241fb2d630bac79bb7dc8d2c892813
+| Twig runtime=3.27.2-DEV Composer=v3.27.1 reference=33b9ad4af12078e68849f22a6ffda5e4047ec60a
+COMMITKIN_RESULTS {"passed":0,"failures":["Shopware\\Tests\\Unit\\Core\\Framework\\Adapter\\Twig\\Extension\\TwigFeaturesWithInheritanceExtensionTest::testRenderIncludeReferencingFromInheritedTemplate Shopware\\Tests\\Unit\\Core\\Framework\\Adapter\\Twig\\Extension\\TwigFeaturesWithInheritanceExtensionTest::testRenderIncludeReferencingFromInheritedTemplate\nTwig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Shopware\\Core\\Framework\\Adapter\\Twig\\Extension\\TwigFeaturesWithInheritanceExtension::include(): Return value must be of type string, Twig\\Markup returned\") in \"019e91f3d00070008000000000004825.html.twig\" at line 1.\n\n\/work\/vendor\/twig\/twig\/src\/Template.php:425\n\/work\/vendor\/twig\/twig\/src\/Template.php:366\n\/work\/vendor\/twig\/twig\/src\/Template.php:381\n\/work\/vendor\/twig\/twig\/src\/TemplateWrapper.php:51\n\/work\/vendor\/twig\/twig\/src\/Environment.php:333\n\/work\/tests\/unit\/Core\/Framework\/Adapter\/Twig\/Extension\/TwigFeaturesWithInheritanceExtensionTest.php:90\n\/work\/tests\/unit\/Core\/Framework\/Adapter\/Twig\/Extension\/TwigFeaturesWithInheritanceExtensionTest.php:42"]}
