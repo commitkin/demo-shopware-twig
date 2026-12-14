@@ -1,0 +1,19 @@
+{
+  "name": "commitkin/shopware-twig-test",
+  "description": "Shopware sw_include test for Twig PR 4825",
+  "license": "MIT",
+  "require": {
+    "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+    "ramsey/uuid": "^4.7",
+    "symfony/service-contracts": "~3.6.0",
+    "twig/twig": "^3.26.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5.19"
+  },
+  "autoload": {
+    "psr-4": {
+      "Shopware\\Core\\": "src/Core/"
+    }
+  }
+}
