@@ -16,4 +16,6 @@ Shopware had no root lockfile at this commit. We reconstructed a minimal Compose
 
 Commitkin packages each Twig snapshot offline, installs it under the lock’s version label and checks the installed files against the ZIP. Both source builds identify themselves as 3.27.2-DEV. The runtime version, archive reference and CoreExtension.php hash distinguish the builds from the published release.
 
+The [initial comparison](https://github.com/commitkin/demo-twig/pull/1/checks?check_run_id=151612821916) raised the same TypeError twice, but Twig included a new random template filename in each error. Commitkin classified those different diagnostics as flaky. For reproducible filenames, the bootstrap supplies fixed bytes to Shopware’s UUID generator on every attempt. The only UUID call in this test names the in-memory template. The test, template, extension and Twig code stay unchanged. No errors or results are rewritten.
+
 For the separate control, replace only [TwigFeaturesWithInheritanceExtension.php](https://github.com/shopware/shopware/blob/e2ace2994b23d8ca4cab9d088423100072068807/src/Core/Framework/Adapter/Twig/Extension/TwigFeaturesWithInheritanceExtension.php) with the fixed file. This adds the Markup import and permits `string|Markup`. The separate change to a syntax error test is excluded.

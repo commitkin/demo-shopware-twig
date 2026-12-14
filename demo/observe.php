@@ -1,9 +1,22 @@
 <?php declare(strict_types=1);
 
 use Composer\InstalledVersions;
+use Ramsey\Uuid\Generator\UnixTimeGenerator;
 use Shopware\Core\Framework\Adapter\Twig\Extension\TwigFeaturesWithInheritanceExtension;
+use Shopware\Core\Framework\Uuid\Uuid;
 use Twig\Environment;
 use Twig\Extension\CoreExtension;
+
+// Shopware uses one UUID to name its in-memory template. Twig includes that name in errors.
+$generator = new class extends UnixTimeGenerator {
+    public function __construct() {}
+
+    public function generate($node = null, ?int $clockSeq = null, ?DateTimeInterface $dateTime = null): string
+    {
+        return hex2bin('019e91f3d00070008000000000004825');
+    }
+};
+(new ReflectionProperty(Uuid::class, 'generator'))->setValue(null, $generator);
 
 // Observe classes already loaded by the selected test, without autoloading them.
 register_shutdown_function(static function (): void {
